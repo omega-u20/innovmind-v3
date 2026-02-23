@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Phases from './components/Phases';
 import CountdownSection from './components/CountdownSection';
+import Registration from './components/Registration';
 import Contact from './components/Contact';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -54,6 +55,7 @@ function App() {
         <About />
         <Phases />
         <CountdownSection />
+        <Registration />
         <Contact />
       </main>
 
