@@ -16,18 +16,18 @@ const Footer = () => {
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem' }}>
-                    <motion.a whileHover={{ y: -5, color: '#1877F2' }} href="https://www.facebook.com/ieeeiassltc/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
+                    <motion.a whileHover={{ y: -5, color: '#1877F2' }} href="https://www.facebook.com/sltcieeeias/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
                         <Facebook size={24} />
                     </motion.a>
-                    <motion.a whileHover={{ y: -5, color: '#0A66C2' }} href="https://www.linkedin.com/company/ieee-ias-sbc-of-sltc/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
+                    <motion.a whileHover={{ y: -5, color: '#0A66C2' }} href="https://www.linkedin.com/company/sltcieeeias/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
                         <Linkedin size={24} />
                     </motion.a>
-                    <motion.a whileHover={{ y: -5, color: '#E4405F' }} href="https://www.instagram.com/ieee_ias_sltc/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
+                    <motion.a whileHover={{ y: -5, color: '#E4405F' }} href="https://www.instagram.com/sltcieeeias/" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
                         <Instagram size={24} />
                     </motion.a>
-                    <motion.a whileHover={{ y: -5, color: 'var(--accent-1)' }} href="#" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
+                    {/* <motion.a whileHover={{ y: -5, color: 'var(--accent-1)' }} href="#" target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', transition: 'color 0.3s' }}>
                         <Globe size={24} />
-                    </motion.a>
+                    </motion.a> */}
                 </div>
 
                 <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>

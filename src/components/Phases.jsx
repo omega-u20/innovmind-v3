@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useTransform, useSpring, useScroll } from 'framer-motion';
 
 const TradingCard = ({ phase, i }) => {
     const ref = useRef(null);
@@ -123,6 +123,51 @@ const TradingCard = ({ phase, i }) => {
     );
 };
 
+const Timeline = ({ timelineEvents }) => {
+    const containerRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start center", "end end"]
+    });
+
+    return (
+        <div ref={containerRef} style={{ marginTop: '5rem', height: '200vh', position: 'relative' }}>
+            <div style={{ position: 'sticky', top: '20vh', background: '#FFFFFF', padding: '4rem', borderRadius: '30px', border: '1px solid rgba(142,22,45,0.1)', boxShadow: '0 10px 40px rgba(0,0,0,0.02)' }}>
+                <h2 style={{ fontSize: '2.5rem', marginBottom: '4rem', textAlign: 'center', fontWeight: 800, color: 'var(--text-main)' }}>Event Timeline</h2>
+
+                <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+
+                    {/* Background faint line */}
+                    <div style={{ position: 'absolute', left: '26px', top: '0', bottom: '0', width: '2px', background: 'var(--accent-1)', opacity: 0.1 }} />
+
+                    {/* Animated drawing line */}
+                    <motion.div style={{
+                        position: 'absolute', left: '26px', top: '0', bottom: '0', width: '2px', background: 'var(--accent-1)', originY: 0,
+                        scaleY: scrollYProgress
+                    }} />
+
+                    {timelineEvents.map((timeline, idx) => {
+                        // Calculate when each item should appear based on scroll progress (0 to 1)
+                        const startReveal = idx * (1 / timelineEvents.length);
+                        const opacity = useTransform(scrollYProgress, [startReveal, startReveal + 0.1], [0.3, 1]);
+                        const scale = useTransform(scrollYProgress, [startReveal, startReveal + 0.1], [0.8, 1]);
+                        const y = useTransform(scrollYProgress, [startReveal, startReveal + 0.1], [20, 0]);
+
+                        return (
+                            <motion.div key={idx} style={{ opacity, scale, y, display: 'flex', gap: '2rem', alignItems: 'flex-start', position: 'relative' }}>
+                                <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: idx === 3 ? 'var(--accent-3)' : 'var(--accent-1)', display: 'flex', flexShrink: 0, marginTop: '8px', zIndex: 1, marginLeft: '20px', boxShadow: `0 0 0 4px #FFF, 0 0 0 6px ${idx === 3 ? 'var(--accent-3)' : 'var(--accent-1)'}` }} />
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                    <h4 style={{ fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-main)' }}>{timeline.name}</h4>
+                                    <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontWeight: 500 }}>{timeline.date}</p>
+                                </div>
+                            </motion.div>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
+    );
+};
 
 const Phases = () => {
     const phases = [
@@ -154,22 +199,8 @@ const Phases = () => {
                     ))}
                 </div>
 
-                {/* EVENT TIMELINE */}
-                <div style={{ marginTop: '5rem', background: '#FFFFFF', padding: '4rem', borderRadius: '30px', border: '1px solid rgba(142,22,45,0.1)', boxShadow: '0 10px 40px rgba(0,0,0,0.02)' }}>
-                    <motion.h2 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} style={{ fontSize: '2.5rem', marginBottom: '4rem', textAlign: 'center', fontWeight: 800, color: 'var(--text-main)' }}>Event Timeline</motion.h2>
-                    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
-                        <div style={{ position: 'absolute', left: '26px', top: '0', bottom: '0', width: '2px', background: 'var(--accent-1)', opacity: 0.2 }} />
-                        {timelineEvents.map((timeline, idx) => (
-                            <motion.div key={idx} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.6, delay: idx * 0.1 }} style={{ display: 'flex', gap: '2rem', alignItems: 'flex-start', position: 'relative' }}>
-                                <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: idx === 3 ? 'var(--accent-3)' : 'var(--accent-1)', display: 'flex', flexShrink: 0, marginTop: '8px', zIndex: 1, marginLeft: '20px', boxShadow: `0 0 0 4px #FFF, 0 0 0 6px ${idx === 3 ? 'var(--accent-3)' : 'var(--accent-1)'}` }} />
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                    <h4 style={{ fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-main)' }}>{timeline.name}</h4>
-                                    <p style={{ color: 'var(--text-muted)', fontSize: '1rem', fontWeight: 500 }}>{timeline.date}</p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
+                {/* SCROLL LOCKED EVENT TIMELINE */}
+                <Timeline timelineEvents={timelineEvents} />
 
             </div>
         </section>
